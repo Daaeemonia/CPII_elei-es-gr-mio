@@ -39,7 +39,7 @@
     <article class="kpi-card kpi-total">
       <span class="kpi-label">Total contabilizado</span>
       <span class="kpi-value" id="kpiTotal">—</span>
-      <span class="kpi-hint" id="kpiTotalHint">cédulas registradas</span>
+      <span class="kpi-hint">cédulas registradas</span>
     </article>
     <article class="kpi-card kpi-valid">
       <span class="kpi-label">Votos válidos</span>
@@ -60,34 +60,28 @@
     <article class="panel progress-panel">
       <h2>Progresso da apuração</h2>
       <div class="progress-ring-wrap">
-        <svg class="progress-ring" viewBox="0 0 120 120" width="160" height="160"
+        <svg class="progress-ring" viewBox="0 0 120 120" width="170" height="170"
              role="img" aria-label="Indicador de progresso da apuração">
-          <circle class="ring-track" cx="60" cy="60" r="52" fill="none"
-                  stroke-width="10"/>
+          <circle class="ring-track" cx="60" cy="60" r="52" fill="none" stroke-width="10"/>
           <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"
                   fill="none" stroke-width="10" stroke-linecap="round"
                   stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
         </svg>
         <span class="ring-label" id="ringLabel">—</span>
       </div>
-      <p class="progress-caption" id="progressCaption">
-        Aguardando dados da comissão…
-      </p>
+      <p class="progress-caption" id="progressCaption">Aguardando dados da comissão…</p>
     </article>
 
     <article class="panel chart-panel">
       <h2>Comparativo entre chapas</h2>
       <div class="chart-wrap">
-        <canvas id="chartChapas" height="220"
-                aria-label="Gráfico de votos por chapa"></canvas>
+        <canvas id="chartChapas" aria-label="Gráfico de votos por chapa"></canvas>
       </div>
       <p class="chart-note" id="chartNote"></p>
     </article>
   </section>
 
-  <section class="grid-chapas" id="chapasGrid">
-    <!-- preenchido por publico.js -->
-  </section>
+  <section class="grid-chapas" id="chapasGrid"></section>
 
 </main>
 
@@ -99,4 +93,4 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script type="module" src="js/publico.js"></script>
 </body>
-</html></html>
+</html></html></html>
