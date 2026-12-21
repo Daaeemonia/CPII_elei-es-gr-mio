@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapa 2 | Apuração Grêmio Estudantil</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Apuração Eleitoral</h1>
+        <p>Grêmio Estudantil — Colégio Pedro II, Campus Niterói</p>
+    </header>
+
+    <main>
+        <section class="painel">
+            <a href="index.html" class="voltar">← Voltar ao painel geral</a>
+
+            <h2>Chapa 2</h2>
+            <p>Acompanhamento individual da apuração</p>
+
+            <div class="card">
+                <h3>Votos recebidos</h3>
+                <span id="votos-chapa" class="numero">0</span>
+            </div>
+
+            <div class="card">
+                <h3>Porcentagem dos votos válidos</h3>
+                <span id="porcentagem-chapa" class="numero">0%</span>
+            </div>
+
+            <div class="barra-container">
+                <div id="barra-chapa" class="barra-progresso"></div>
+            </div>
+
+            <p id="status-apuracao">Aguardando início da apuração.</p>
+        </section>
+    </main>
+
+    <script src="js/dados.js"></script>
+    <script src="js/chapa.js"></script>
+</body>
+</html>
