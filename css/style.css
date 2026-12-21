@@ -1,0 +1,292 @@
+
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --fundo: #10141d;
+    --painel: #1b2230;
+    --cartao: #252e3e;
+    --texto: #f1f5f9;
+    --texto-secundario: #aab5c5;
+    --destaque: #38bdf8;
+    --destaque-escuro: #0284c7;
+    --verde: #22c55e;
+    --vermelho: #ef4444;
+    --borda: #344155;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+header {
+    width: 100%;
+    padding: 30px 20px;
+    text-align: center;
+    background: var(--painel);
+    border-bottom: 1px solid var(--borda);
+}
+
+header h1 {
+    font-size: 2rem;
+    color: var(--destaque);
+    margin-bottom: 5px;
+}
+
+header p {
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+}
+
+/* =========================
+   CONTEÚDO PRINCIPAL
+========================= */
+
+main {
+    width: 100%;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.painel {
+    background: var(--painel);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-size: 1.7rem;
+    margin-bottom: 8px;
+}
+
+h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: var(--texto-secundario);
+}
+
+p {
+    color: var(--texto-secundario);
+}
+
+/* =========================
+   CARTÕES
+========================= */
+
+.card {
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 18px;
+    text-align: center;
+}
+
+.numero {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--destaque);
+}
+
+/* =========================
+   BARRA DE PROGRESSO
+========================= */
+
+.barra-container {
+    width: 100%;
+    height: 14px;
+    background: #111827;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.barra-progresso {
+    width: 0%;
+    height: 100%;
+    background: var(--destaque);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* =========================
+   INDICADOR CIRCULAR
+========================= */
+
+.progresso-circular {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    margin: 25px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(
+        var(--destaque) 0deg,
+        var(--destaque) 0deg,
+        #344155 0deg
+    );
+    position: relative;
+}
+
+.progresso-circular::before {
+    content: "";
+    position: absolute;
+    width: 145px;
+    height: 145px;
+    background: var(--painel);
+    border-radius: 50%;
+}
+
+.progresso-circular span {
+    position: relative;
+    z-index: 1;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin: 5px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.botao-chapa1 {
+    background: #2563eb;
+    color: white;
+}
+
+.botao-chapa2 {
+    background: #9333ea;
+    color: white;
+}
+
+.botao-branco {
+    background: #e2e8f0;
+    color: #111827;
+}
+
+.botao-nulo {
+    background: var(--vermelho);
+    color: white;
+}
+
+.botao-desfazer {
+    background: #475569;
+    color: white;
+}
+
+.botao-finalizar {
+    background: var(--verde);
+    color: #052e16;
+}
+
+/* =========================
+   LINKS
+========================= */
+
+.voltar {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--destaque);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.voltar:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   HISTÓRICO DE VOTOS
+========================= */
+
+#historico {
+    list-style: none;
+    margin-top: 15px;
+}
+
+#historico li {
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+/* =========================
+   STATUS
+========================= */
+
+#status-apuracao {
+    margin-top: 18px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    main {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .painel {
+        padding: 20px 15px;
+    }
+
+    .numero {
+        font-size: 2rem;
+    }
+
+    button {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
