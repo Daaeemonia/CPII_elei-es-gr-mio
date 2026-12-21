@@ -1,225 +1,102 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apuração | Grêmio Estudantil</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/dados.js" defer></script>
-    <script src="js/index.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apuração — Grêmio Estudantil | Colégio Pedro II – Niterói</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="publico">
 
 <header class="topbar">
-    <a class="brand" href="index.html">
-        <span class="brand-mark">CP</span>
-        <span>
-            <strong>APURAÇÃO</strong>
-            <small>Grêmio Estudantil · Campus Niterói</small>
-        </span>
-    </a>
-    <span class="live-label">
-        <i></i> Apuração ao vivo
-    </span>
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◈</span>
+      <div>
+        <h1>Apuração Eleitoral</h1>
+        <p class="brand-sub">Grêmio Estudantil · Colégio Pedro II – Campus Niterói</p>
+      </div>
+    </div>
+    <nav class="topnav" aria-label="Navegação principal">
+      <a href="index.html" class="nav-link active">Painel</a>
+      <a href="chapa1.html" class="nav-link">Chapa 1</a>
+      <a href="chapa2.html" class="nav-link">Chapa 2</a>
+    </nav>
+  </div>
 </header>
 
 <main class="container">
 
-    <section class="intro">
-        <p class="eyebrow">ELEIÇÕES DO GRÊMIO ESTUDANTIL</p>
-        <h1>Apuração dos votos</h1>
-        <p class="muted">Acompanhe a contagem da urna em tempo real.</p>
-    </section>
+  <section class="status-bar" aria-live="polite">
+    <div class="status-pill" id="statusPill">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Carregando…</span>
+    </div>
+    <span class="last-update" id="lastUpdate">Última atualização: —</span>
+  </section>
 
-    <section class="summary-grid">
+  <section class="grid-kpi">
+    <article class="kpi-card kpi-total">
+      <span class="kpi-label">Total contabilizado</span>
+      <span class="kpi-value" id="kpiTotal">—</span>
+      <span class="kpi-hint" id="kpiTotalHint">cédulas registradas</span>
+    </article>
+    <article class="kpi-card kpi-valid">
+      <span class="kpi-label">Votos válidos</span>
+      <span class="kpi-value" id="kpiValidos">—</span>
+      <span class="kpi-hint">Chapa 1 + Chapa 2</span>
+    </article>
+    <article class="kpi-card kpi-branco">
+      <span class="kpi-label">Votos brancos</span>
+      <span class="kpi-value" id="kpiBrancos">—</span>
+    </article>
+    <article class="kpi-card kpi-nulo">
+      <span class="kpi-label">Votos nulos</span>
+      <span class="kpi-value" id="kpiNulos">—</span>
+    </article>
+  </section>
 
-        <article class="panel stat-card">
-            <span class="stat-label">Votos contabilizados</span>
-            <strong class="stat-number" id="total-votos">0</strong>
-            <span class="stat-note">Todos os votos registrados</span>
-        </article>
+  <section class="grid-main">
+    <article class="panel progress-panel">
+      <h2>Progresso da apuração</h2>
+      <div class="progress-ring-wrap">
+        <svg class="progress-ring" viewBox="0 0 120 120" width="160" height="160"
+             role="img" aria-label="Indicador de progresso da apuração">
+          <circle class="ring-track" cx="60" cy="60" r="52" fill="none"
+                  stroke-width="10"/>
+          <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"
+                  fill="none" stroke-width="10" stroke-linecap="round"
+                  stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+        </svg>
+        <span class="ring-label" id="ringLabel">—</span>
+      </div>
+      <p class="progress-caption" id="progressCaption">
+        Aguardando dados da comissão…
+      </p>
+    </article>
 
-        <article class="panel stat-card">
-            <span class="stat-label">Votos válidos</span>
-            <strong class="stat-number" id="total-validos">0</strong>
-            <span class="stat-note">Chapa 1 + Chapa 2</span>
-        </article>
+    <article class="panel chart-panel">
+      <h2>Comparativo entre chapas</h2>
+      <div class="chart-wrap">
+        <canvas id="chartChapas" height="220"
+                aria-label="Gráfico de votos por chapa"></canvas>
+      </div>
+      <p class="chart-note" id="chartNote"></p>
+    </article>
+  </section>
 
-        <article class="panel progress-card">
-            <div class="progress-heading">
-                <span class="stat-label">Urna apurada</span>
-                <strong id="percentual-urna">0%</strong>
-            </div>
-
-            <div class="ring" id="anel-urna">
-                <div class="ring-center">
-                    <strong id="anel-numero">0%</strong>
-                    <span>da urna</span>
-                </div>
-            </div>
-
-            <span class="stat-note" id="status-urna">
-                Contagem em andamento
-            </span>
-        </article>
-
-    </section>
-
-    <section class="panel results-panel">
-
-        <div class="section-heading">
-            <div>
-                <p class="eyebrow">RESULTADO PARCIAL</p>
-                <h2>Votos por chapa</h2>
-            </div>
-            <span class="tag" id="status-tag">Em apuração</span>
-        </div>
-
-        <div id="lista-chapas" class="results-list"></div>
-
-        <div class="legend">
-            Percentuais calculados sobre os votos válidos.
-        </div>
-
-    </section>
-
-    <section class="quick-links">
-
-        <div class="section-heading">
-            <div>
-                <p class="eyebrow">DETALHAMENTO</p>
-                <h2>Resultados individuais</h2>
-            </div>
-        </div>
-
-        <div class="chapa-links">
-            <a class="chapa-link" href="chapa1.html">
-                <span>Ver Chapa 1</span>
-                <span>→</span>
-            </a>
-
-            <a class="chapa-link" href="chapa2.html">
-                <span>Ver Chapa 2</span>
-                <span>→</span>
-            </a>
-        </div>
-
-    </section>
-
-    <section class="panel totals-panel">
-
-        <div class="section-heading">
-            <div>
-                <p class="eyebrow">OUTROS VOTOS</p>
-                <h2>Brancos e nulos</h2>
-            </div>
-        </div>
-
-        <div class="small-stats">
-            <div>
-                <span>Votos brancos</span>
-                <strong id="brancos">0</strong>
-            </div>
-
-            <div>
-                <span>Votos nulos</span>
-                <strong id="nulos">0</strong>
-            </div>
-
-            <div>
-                <span>Total de votos</span>
-                <strong id="total-resumo">0</strong>
-            </div>
-        </div>
-
-    </section>
-
-    <!-- ÁREA ADMINISTRATIVA -->
-
-    <section class="panel admin-panel">
-
-        <div class="section-heading">
-            <div>
-                <p class="eyebrow">COMISSÃO ELEITORAL</p>
-                <h2>Registrar voto</h2>
-            </div>
-
-            <span class="tag">Lançamento individual</span>
-        </div>
-
-        <p class="muted small">
-            Conte o voto físico e pressione apenas o botão correspondente.
-            Cada clique registra exatamente um voto.
-        </p>
-
-        <div class="vote-buttons">
-
-            <button class="vote-button chapa-one" data-voto="chapa1">
-                <span>＋</span>
-                <strong>Chapa 1</strong>
-                <small>Registrar 1 voto</small>
-            </button>
-
-            <button class="vote-button chapa-two" data-voto="chapa2">
-                <span>＋</span>
-                <strong>Chapa 2</strong>
-                <small>Registrar 1 voto</small>
-            </button>
-
-            <button class="vote-button neutral" data-voto="branco">
-                <span>＋</span>
-                <strong>Branco</strong>
-                <small>Registrar 1 voto</small>
-            </button>
-
-            <button class="vote-button neutral" data-voto="nulo">
-                <span>＋</span>
-                <strong>Nulo</strong>
-                <small>Registrar 1 voto</small>
-            </button>
-
-        </div>
-
-        <div class="admin-actions">
-
-            <button class="button button-secondary" id="desfazer">
-                ↶ Desfazer último voto
-            </button>
-
-            <button class="button" id="finalizar">
-                Finalizar apuração da urna
-            </button>
-
-        </div>
-
-        <p id="mensagem" class="form-message" aria-live="polite"></p>
-
-        <div class="history">
-            <div class="history-title">Últimos registros</div>
-            <ol id="historico">
-                <li class="muted">Nenhum voto registrado ainda.</li>
-            </ol>
-        </div>
-
-        <p class="warning-note">
-            Os registros ficam salvos somente neste navegador e dispositivo.
-            Não apague os dados durante a apuração.
-        </p>
-
-    </section>
-
-    <p class="disclaimer">
-        Resultados parciais sujeitos à conferência das cédulas e das atas
-        pela comissão eleitoral. A apuração só é considerada encerrada
-        após validação oficial.
-    </p>
+  <section class="grid-chapas" id="chapasGrid">
+    <!-- preenchido por publico.js -->
+  </section>
 
 </main>
 
-<footer>
-    Grêmio Estudantil · Colégio Pedro II · Campus Niterói
+<footer class="footer">
+  <p>Comissão Eleitoral · Grêmio Estudantil · Colégio Pedro II – Campus Niterói</p>
+  <p class="footer-note">Os dados são atualizados automaticamente em tempo real.</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script type="module" src="js/publico.js"></script>
 </body>
-</html>
+</html></html>
